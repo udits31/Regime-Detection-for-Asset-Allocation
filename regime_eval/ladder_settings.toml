@@ -1,0 +1,28 @@
+# Settings for the protocol ladder on real data (P0-P3).
+# Fixed on 2026-12-18, before the ladder was run. This analysis was added
+# after the main out-of-sample result (configuration log entry 27) was known,
+# to measure on real prices the inflation that the simulation study measured
+# on synthetic data. It changes no setting in settings.toml and no reported
+# strategy result. Do not edit; a run with other values is a new configuration.
+
+[ladder]
+model = "plain Gaussian HMM, diagonal covariance; features, seeds, scaler rule, state ordering and allocation rule as in settings.toml"
+n_states = [3, 4]                       # fixed for every protocol; 4 was chosen in 39 of 47 walk-forward refits, 3 in the rest
+full_sample_start = "2010-01-19"        # settings.toml train_start
+full_sample_end = "2026-10-30"          # settings.toml oos_end
+weights = "equity weight = state probabilities times per-state weights spaced from 0.80 (calmest) to 0.20 (most volatile); gold 0.20; cash remainder"
+cost_bps = 10
+rebalance_band = 0.05
+measurement = "2015-01-05 to 2026-10-30, as in the main evaluation"
+
+[ladder.protocols]
+P0 = "model and scaler fitted once on the full sample; smoothed probabilities P(s_t | x_1..x_T); weight of day t applied to the return of day t (same day)"
+P1 = "as P0, but executed as in the main evaluation: signal at the close of day t, trade at the close of day t+1, first return day t+2"
+P2 = "full-sample model and scaler; filtered probabilities P(s_t | x_1..x_t); main-evaluation execution"
+P3 = "expanding-window refit every 63 trading days with the number of states fixed; filtered probabilities; main-evaluation execution"
+P0_viterbi = "variant of P0 with the full-sample Viterbi label in place of smoothed probabilities, as in the audited code"
+P3_selected = "the reported plain HMM strategy (number of states chosen by held-out likelihood); no new run"
+
+[ladder.differences]
+pairs = [["P0", "P1"], ["P1", "P2"], ["P2", "P3"], ["P0", "P3"]]
+method = "paired stationary block bootstrap; mean block 21 days; 10000 resamples; seed 0 (as in settings.toml)"

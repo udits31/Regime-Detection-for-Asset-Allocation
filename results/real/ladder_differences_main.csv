@@ -1,0 +1,15 @@
+# POST HOC: protocol ladder added after the main result was known (config log entry 30). P0-P2 fit the model on the full sample, including the test period, and are not achievable strategies.
+# Sharpe-ratio differences between protocols for the plain HMM strategy on real data.
+# Data source: real data. NIFTYBEES.NS and GOLDBEES.NS (Yahoo Finance, adjusted close, with the logged corrections); cash and risk-free rate: FRED IRSTCI01INM156N (OECD call money/interbank rate under 24 hours, India, monthly).
+# Out-of-sample window: 2015-01-05 to 2026-10-30 (2918 trading days). Models refitted every 63 days on data before each block only.
+# Costs: after costs of 10 basis points per unit of ETF turnover. Execution: close of day t+1; rebalancing band 5%.
+# Benchmarks: named in each row. Sharpe ratios use the cash return as the risk-free rate.
+n_states,pair,sharpe_first,sharpe_second,difference,ci_low,ci_high,share_of_resamples_above_zero
+3,P0 - P1,0.788723,0.570358,0.218365,0.121109,0.315861,1.000000
+3,P1 - P2,0.570358,0.493183,0.077175,0.026072,0.129194,0.998700
+3,P2 - P3,0.493183,0.419707,0.073476,-0.014050,0.165075,0.948100
+3,P0 - P3,0.788723,0.419707,0.369016,0.239097,0.500955,1.000000
+4,P0 - P1,0.730901,0.519688,0.211213,0.133673,0.296888,1.000000
+4,P1 - P2,0.519688,0.477085,0.042604,0.005615,0.082208,0.988100
+4,P2 - P3,0.477085,0.444679,0.032406,-0.053519,0.116129,0.773700
+4,P0 - P3,0.730901,0.444679,0.286222,0.168709,0.414766,1.000000
