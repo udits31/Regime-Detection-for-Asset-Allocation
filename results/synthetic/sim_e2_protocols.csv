@@ -1,0 +1,12 @@
+# SYNTHETIC DATA: generator of the earlier pipeline, seeds 2024-2053, fixed regime calendar. Not market data and not evidence about any market. Evaluation rows 756 onward (1060 days); benchmark: buy and hold; after costs of 10 bps per unit of equity-weight change.
+protocol,mean_sharpe,sharpe_q25,sharpe_q75,mean_cagr,mean_max_drawdown,mean_turnover
+Buy and hold,0.893257,0.578335,1.31627,0.211114,-0.266144,0
+Oracle,1.26751,0.851063,1.68959,0.186815,-0.0876515,0.237736
+"P0, n = 4",1.3656,0.975884,1.76606,0.172489,-0.0597473,1.00602
+"P1, n = 4",1.26813,0.839989,1.71894,0.165669,-0.0656682,1.00602
+"P2, n = 4",1.2574,0.830041,1.67233,0.164795,-0.0665292,1.0393
+"P3, n = 4",0.966773,0.598667,1.33668,0.143789,-0.0923186,2.53308
+"P0, n = 5",1.32637,1.02364,1.69464,0.172094,-0.0663493,1.1447
+"P1, n = 5",1.22071,0.950736,1.6461,0.164519,-0.069823,1.1447
+"P2, n = 5",1.20125,0.893517,1.64517,0.162975,-0.0708169,1.18353
+"P3, n = 5",1.01474,0.619111,1.37708,0.150419,-0.0920993,2.31158

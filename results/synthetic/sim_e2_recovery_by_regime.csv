@@ -1,0 +1,22 @@
+# SYNTHETIC DATA: generator of the earlier pipeline, seeds 2024-2053, fixed regime calendar. Not market data and not evidence about any market. 
+n,states,regime,precision,recall,f1,never_identified
+4,smoothed,Bull,0.727066,0.926513,0.810068,0
+4,smoothed,Sideways,0.0509668,0.0531773,0.0512193,0.866667
+4,smoothed,Bear,0.405402,0.502879,0.431153,0.233333
+4,smoothed,Crisis,0.289847,0.331111,0.304671,0.633333
+4,smoothed,Recov,0.374047,0.491528,0.412254,0.266667
+4,filtered,Bull,0.72713,0.92551,0.809666,0
+4,filtered,Sideways,0.0510931,0.0532887,0.0513203,0.866667
+4,filtered,Bear,0.404948,0.503636,0.431185,0.233333
+4,filtered,Crisis,0.289847,0.331111,0.304671,0.633333
+4,filtered,Recov,0.373032,0.491528,0.41147,0.266667
+5,smoothed,Bull,0.745826,0.915112,0.813629,0
+5,smoothed,Sideways,0.0976935,0.112263,0.0977516,0.766667
+5,smoothed,Bear,0.498388,0.492879,0.476998,0.166667
+5,smoothed,Crisis,0.374149,0.426111,0.383614,0.5
+5,smoothed,Recov,0.420526,0.528056,0.459522,0.2
+5,filtered,Bull,0.745754,0.914443,0.81328,0
+5,filtered,Sideways,0.097466,0.11204,0.097422,0.766667
+5,filtered,Bear,0.497588,0.492273,0.47625,0.166667
+5,filtered,Crisis,0.374034,0.426111,0.383505,0.5
+5,filtered,Recov,0.419769,0.528056,0.458953,0.2

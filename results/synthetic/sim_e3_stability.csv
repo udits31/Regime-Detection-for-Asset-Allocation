@@ -1,0 +1,6 @@
+# SYNTHETIC DATA: generator of the earlier pipeline, seeds 2024-2053, fixed regime calendar. Not market data and not evidence about any market. 
+n,mean_pairwise_ari,series
+3,0.646423,5
+4,0.574526,5
+5,0.539825,5
+7,0.473141,5

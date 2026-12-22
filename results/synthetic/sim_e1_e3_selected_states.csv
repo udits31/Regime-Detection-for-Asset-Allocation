@@ -1,0 +1,12 @@
+# SYNTHETIC DATA: generator of the earlier pipeline, seeds 2024-2053, fixed regime calendar. Not market data and not evidence about any market. 
+criterion,covariance,n = 2,n = 3,n = 4,n = 5,n = 6,n = 7,replications,mean_n
+Repository BIC,full,0,0,0,0,4,26,30,6.86667
+Corrected BIC,full,0,0,0,1,10,19,30,6.6
+"Corrected BIC, start probabilities not counted",full,0,0,0,1,10,19,30,6.6
+Held-out likelihood,full,27,2,1,0,0,0,30,2.13333
+"Held-out likelihood, filter restarted",full,26,3,1,0,0,0,30,2.16667
+Repository BIC,diag,0,0,0,0,2,28,30,6.93333
+Corrected BIC,diag,0,0,0,0,3,27,30,6.9
+"Corrected BIC, start probabilities not counted",diag,0,0,0,0,3,27,30,6.9
+Held-out likelihood,diag,3,2,6,8,4,7,30,4.96667
+"Held-out likelihood, filter restarted",diag,3,3,6,7,5,6,30,4.86667
