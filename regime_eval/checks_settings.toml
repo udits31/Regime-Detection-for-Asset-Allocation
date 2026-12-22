@@ -1,0 +1,44 @@
+# Settings for the robustness checks asked for in review of the paper draft.
+# Fixed on 2026-12-22, before any of them was run. All are POST HOC: the main
+# out-of-sample result (configuration log entry 27) was known. They change no
+# setting in settings.toml and replace no reported result. Do not edit.
+
+[duration_cap]                    # real data
+max_duration_days = [126, 504]    # the reported model uses 252
+rerun_reported_cap = 252          # refitted only to confirm that this code reproduces the reported signals
+everything_else = "as in settings.toml, including the choice of the number of states at each refit"
+cost_bps = 10
+
+[nesting]                         # real data
+models = "the plain HMM of each of the 47 refits, rewritten as a semi-Markov model with r = 1"
+max_duration_days = [126, 252, 504]
+no_cap = "last refit only, with the cap longer than the sample: the two filters should then agree exactly"
+reported = "largest gaps in state probability and equity weight inside each out-of-sample block; gap in log-likelihood"
+
+[fits]                            # real data
+reported = "for each of the 47 refits of both models: days per state (Viterbi, training window) and the ratio of largest to smallest variance"
+
+[lag]                             # real data
+lag_days = 1                      # weight of day t applied to the return of day t+1, as in the simulation; the main rule takes 2
+protocols = ["P1", "P2", "P3"]
+n_states = [3, 4]
+cost_bps = 10
+
+[bootstrap_blocks]                # real data
+mean_block_days = [5, 10, 42, 63] # the reported intervals use 21
+pairs = "every pair in the reported Sharpe-difference table"
+
+[bootstrap_coverage]              # synthetic returns with a known Sharpe difference
+series = 1000
+days = 2918
+resamples = 1000
+mean_block_days = 21
+seed = 0
+sharpe_differences = [0.0, 0.2]
+base_sharpe = 0.4
+annual_vol = [0.08, 0.147]        # strategy, benchmark
+correlation = 0.8
+processes = ["independent normal", "volatility clustering"]
+garch_alpha = 0.08                # one GARCH(1,1) variance shared by both series
+garch_beta = 0.90
+innovation_df = 6                 # Student t, scaled to unit variance

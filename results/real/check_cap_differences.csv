@@ -1,0 +1,15 @@
+# POST HOC robustness check (config log entry 37); it replaces no reported result.
+# Semi-Markov strategy with other duration caps (the reported cap is 252 days).
+# Data source: real data. NIFTYBEES.NS and GOLDBEES.NS (Yahoo Finance, adjusted close, with the logged corrections); cash and risk-free rate: FRED IRSTCI01INM156N (OECD call money/interbank rate under 24 hours, India, monthly).
+# Out-of-sample window: 2015-01-05 to 2026-10-30 (2918 trading days). Models refitted every 63 days on data before each block only.
+# Costs: after costs of 10 basis points per unit of ETF turnover. Execution: close of day t+1; rebalancing band 5%.
+# Benchmarks: named in each row. Sharpe ratios use the cash return as the risk-free rate.
+pair,difference,ci_low,ci_high,share_of_resamples_above_zero
+"Semi-Markov, 126-day cap - Semi-Markov strategy",0.004596,-0.012040,0.023372,0.689200
+"Semi-Markov, 126-day cap - Plain HMM strategy",0.000059,-0.024783,0.026338,0.488000
+"Semi-Markov, 126-day cap - Buy and hold NIFTYBEES",0.075252,-0.267885,0.417282,0.648300
+"Semi-Markov, 126-day cap - Static mix 50/20/30",-0.126012,-0.371797,0.131419,0.154800
+"Semi-Markov, 504-day cap - Semi-Markov strategy",-0.003411,-0.011865,0.001169,0.246100
+"Semi-Markov, 504-day cap - Plain HMM strategy",-0.007947,-0.031459,0.015356,0.243400
+"Semi-Markov, 504-day cap - Buy and hold NIFTYBEES",0.067245,-0.279659,0.410873,0.631000
+"Semi-Markov, 504-day cap - Static mix 50/20/30",-0.134019,-0.383632,0.123372,0.145100

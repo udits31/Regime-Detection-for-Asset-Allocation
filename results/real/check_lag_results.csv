@@ -1,0 +1,26 @@
+# POST HOC robustness check (config log entry 37); it replaces no reported result.
+# P0-P2 fit the model on the full sample, including the test period, and are not achievable strategies.
+# Protocol ladder with a one-day lag, as in the simulation; rows without 'one-day lag' use the main rule.
+# Data source: real data. NIFTYBEES.NS and GOLDBEES.NS (Yahoo Finance, adjusted close, with the logged corrections); cash and risk-free rate: FRED IRSTCI01INM156N (OECD call money/interbank rate under 24 hours, India, monthly).
+# Out-of-sample window: 2015-01-05 to 2026-10-30 (2918 trading days). Models refitted every 63 days on data before each block only.
+# Costs: after costs of 10 basis points per unit of ETF turnover. Execution: close of day t+1; rebalancing band 5%.
+# Benchmarks: named in each row. Sharpe ratios use the cash return as the risk-free rate.
+strategy,annual_return,annual_volatility,sharpe,max_drawdown,annual_turnover,annual_cost,mean_equity_weight,trades
+Buy and hold NIFTYBEES,0.102646,0.146563,0.334389,-0.363366,0.086361,0.000086,1.000000,1.000000
+Static mix 50/20/30,0.103590,0.078736,0.535654,-0.189237,0.256708,0.000257,0.499473,142.000000
+200-day moving average,0.096700,0.090485,0.407783,-0.157495,6.094270,0.006094,0.649306,118.000000
+Volatility targeting,0.102734,0.085168,0.492225,-0.134022,2.412232,0.002412,0.634352,321.000000
+"P0, n = 3",0.120615,0.072258,0.788723,-0.093704,1.559405,0.001559,0.566061,139.000000
+"P1 one-day lag, n = 3",0.105794,0.074057,0.591554,-0.105698,1.553703,0.001554,0.563944,137.000000
+"P1, n = 3",0.104427,0.074727,0.570358,-0.108578,1.558602,0.001559,0.565066,138.000000
+"P2 one-day lag, n = 3",0.097027,0.074786,0.480075,-0.110234,1.787060,0.001787,0.558668,159.000000
+"P2, n = 3",0.098275,0.075159,0.493183,-0.109230,1.810089,0.001810,0.558700,163.000000
+"P3 one-day lag, n = 3",0.092193,0.077042,0.410890,-0.112879,2.318146,0.002318,0.577133,193.000000
+"P3, n = 3",0.093152,0.077621,0.419707,-0.119998,2.326540,0.002327,0.577419,193.000000
+"P0, n = 4",0.117423,0.074275,0.730901,-0.100336,1.350885,0.001351,0.582491,155.000000
+"P1 one-day lag, n = 4",0.104202,0.076242,0.557863,-0.112219,1.347643,0.001348,0.583248,153.000000
+"P1, n = 4",0.101447,0.077171,0.519688,-0.119112,1.337646,0.001338,0.583164,152.000000
+"P2 one-day lag, n = 4",0.096325,0.077461,0.457847,-0.120214,1.484966,0.001476,0.580753,160.000000
+"P2, n = 4",0.098045,0.077655,0.477085,-0.121902,1.503078,0.001503,0.580466,162.000000
+"P3 one-day lag, n = 4",0.096516,0.078517,0.454964,-0.106382,2.057760,0.002058,0.589957,205.000000
+"P3, n = 4",0.095981,0.079391,0.444679,-0.117310,2.067336,0.002067,0.590465,205.000000

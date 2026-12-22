@@ -1,0 +1,52 @@
+# POST HOC robustness check (config log entry 37); it replaces no reported result.
+# Sharpe-ratio differences with other mean block lengths (the reported intervals use 21 days).
+# Data source: real data. NIFTYBEES.NS and GOLDBEES.NS (Yahoo Finance, adjusted close, with the logged corrections); cash and risk-free rate: FRED IRSTCI01INM156N (OECD call money/interbank rate under 24 hours, India, monthly).
+# Out-of-sample window: 2015-01-05 to 2026-10-30 (2918 trading days). Models refitted every 63 days on data before each block only.
+# Costs: after costs of 10 basis points per unit of ETF turnover. Execution: close of day t+1; rebalancing band 5%.
+# Benchmarks: named in each row. Sharpe ratios use the cash return as the risk-free rate.
+strategy,benchmark,mean_block_days,difference,ci_low,ci_high,share_of_resamples_above_zero
+Plain HMM strategy,Buy and hold NIFTYBEES,5,0.075193,-0.266985,0.420341,0.659700
+Plain HMM strategy,Buy and hold NIFTYBEES,10,0.075193,-0.274732,0.424342,0.654600
+Plain HMM strategy,Buy and hold NIFTYBEES,21,0.075193,-0.269318,0.418172,0.647500
+Plain HMM strategy,Buy and hold NIFTYBEES,42,0.075193,-0.270131,0.410950,0.640500
+Plain HMM strategy,Buy and hold NIFTYBEES,63,0.075193,-0.269899,0.408911,0.643000
+Plain HMM strategy,Static mix 50/20/30,5,-0.126072,-0.376077,0.141020,0.167500
+Plain HMM strategy,Static mix 50/20/30,10,-0.126072,-0.380825,0.140476,0.163200
+Plain HMM strategy,Static mix 50/20/30,21,-0.126072,-0.373292,0.129904,0.159300
+Plain HMM strategy,Static mix 50/20/30,42,-0.126072,-0.364479,0.118142,0.141500
+Plain HMM strategy,Static mix 50/20/30,63,-0.126072,-0.351735,0.109408,0.141100
+Plain HMM strategy,200-day moving average,5,0.001799,-0.241839,0.244278,0.506800
+Plain HMM strategy,200-day moving average,10,0.001799,-0.243535,0.248764,0.512100
+Plain HMM strategy,200-day moving average,21,0.001799,-0.248282,0.254948,0.507100
+Plain HMM strategy,200-day moving average,42,0.001799,-0.249098,0.262371,0.524000
+Plain HMM strategy,200-day moving average,63,0.001799,-0.256986,0.256224,0.529500
+Plain HMM strategy,Volatility targeting,5,-0.082644,-0.211924,0.046456,0.102800
+Plain HMM strategy,Volatility targeting,10,-0.082644,-0.211784,0.043195,0.095300
+Plain HMM strategy,Volatility targeting,21,-0.082644,-0.208297,0.041827,0.101000
+Plain HMM strategy,Volatility targeting,42,-0.082644,-0.207157,0.038417,0.092200
+Plain HMM strategy,Volatility targeting,63,-0.082644,-0.204783,0.034435,0.083500
+Semi-Markov strategy,Buy and hold NIFTYBEES,5,0.070656,-0.270968,0.418873,0.650400
+Semi-Markov strategy,Buy and hold NIFTYBEES,10,0.070656,-0.279187,0.419441,0.646600
+Semi-Markov strategy,Buy and hold NIFTYBEES,21,0.070656,-0.275675,0.413417,0.637100
+Semi-Markov strategy,Buy and hold NIFTYBEES,42,0.070656,-0.273363,0.404230,0.628400
+Semi-Markov strategy,Buy and hold NIFTYBEES,63,0.070656,-0.270672,0.403996,0.635100
+Semi-Markov strategy,Static mix 50/20/30,5,-0.130608,-0.380833,0.136839,0.158200
+Semi-Markov strategy,Static mix 50/20/30,10,-0.130608,-0.386027,0.135759,0.154800
+Semi-Markov strategy,Static mix 50/20/30,21,-0.130608,-0.379463,0.126182,0.149200
+Semi-Markov strategy,Static mix 50/20/30,42,-0.130608,-0.366525,0.113073,0.132200
+Semi-Markov strategy,Static mix 50/20/30,63,-0.130608,-0.353193,0.102503,0.131600
+Semi-Markov strategy,200-day moving average,5,-0.002737,-0.247904,0.241921,0.494000
+Semi-Markov strategy,200-day moving average,10,-0.002737,-0.253036,0.245567,0.496600
+Semi-Markov strategy,200-day moving average,21,-0.002737,-0.256401,0.255330,0.495400
+Semi-Markov strategy,200-day moving average,42,-0.002737,-0.256982,0.260827,0.507900
+Semi-Markov strategy,200-day moving average,63,-0.002737,-0.265253,0.257054,0.516700
+Semi-Markov strategy,Volatility targeting,5,-0.087180,-0.213007,0.040289,0.088400
+Semi-Markov strategy,Volatility targeting,10,-0.087180,-0.213728,0.035884,0.080400
+Semi-Markov strategy,Volatility targeting,21,-0.087180,-0.207060,0.032537,0.080200
+Semi-Markov strategy,Volatility targeting,42,-0.087180,-0.205734,0.029724,0.070100
+Semi-Markov strategy,Volatility targeting,63,-0.087180,-0.201464,0.025116,0.063600
+Semi-Markov strategy,Plain HMM strategy,5,-0.004536,-0.027742,0.019282,0.352500
+Semi-Markov strategy,Plain HMM strategy,10,-0.004536,-0.028068,0.019490,0.345400
+Semi-Markov strategy,Plain HMM strategy,21,-0.004536,-0.027183,0.018808,0.337200
+Semi-Markov strategy,Plain HMM strategy,42,-0.004536,-0.025208,0.017415,0.327100
+Semi-Markov strategy,Plain HMM strategy,63,-0.004536,-0.023498,0.016007,0.305200

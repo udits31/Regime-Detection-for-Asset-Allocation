@@ -1,0 +1,20 @@
+# POST HOC robustness check (config log entry 37); it replaces no reported result.
+# P0-P2 fit the model on the full sample, including the test period, and are not achievable strategies.
+# Protocol ladder with a one-day lag, as in the simulation; rows without 'one-day lag' use the main rule.
+# Data source: real data. NIFTYBEES.NS and GOLDBEES.NS (Yahoo Finance, adjusted close, with the logged corrections); cash and risk-free rate: FRED IRSTCI01INM156N (OECD call money/interbank rate under 24 hours, India, monthly).
+# Out-of-sample window: 2015-01-05 to 2026-10-30 (2918 trading days). Models refitted every 63 days on data before each block only.
+# Costs: after costs of 10 basis points per unit of ETF turnover. Execution: close of day t+1; rebalancing band 5%.
+# Benchmarks: named in each row. Sharpe ratios use the cash return as the risk-free rate.
+pair,difference,ci_low,ci_high,share_of_resamples_above_zero
+"P0, n = 3 - P1 one-day lag, n = 3",0.197169,0.114640,0.283632,1.000000
+"P1 one-day lag, n = 3 - P2 one-day lag, n = 3",0.111479,0.062246,0.162486,1.000000
+"P2 one-day lag, n = 3 - P3 one-day lag, n = 3",0.069186,-0.014172,0.157470,0.946300
+"P0, n = 3 - P3 one-day lag, n = 3",0.377833,0.263629,0.496287,1.000000
+"P1 one-day lag, n = 3 - P1, n = 3",0.021196,-0.017644,0.057634,0.866900
+"P3 one-day lag, n = 3 - P3, n = 3",-0.008817,-0.049109,0.029861,0.341400
+"P0, n = 4 - P1 one-day lag, n = 4",0.173038,0.119211,0.230325,1.000000
+"P1 one-day lag, n = 4 - P2 one-day lag, n = 4",0.100015,0.052198,0.151005,1.000000
+"P2 one-day lag, n = 4 - P3 one-day lag, n = 4",0.002883,-0.085612,0.085825,0.535200
+"P0, n = 4 - P3 one-day lag, n = 4",0.275937,0.176491,0.379631,1.000000
+"P1 one-day lag, n = 4 - P1, n = 4",0.038174,0.001093,0.078305,0.979000
+"P3 one-day lag, n = 4 - P3, n = 4",0.010285,-0.033642,0.058107,0.663500

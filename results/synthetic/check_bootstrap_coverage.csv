@@ -1,0 +1,7 @@
+# SYNTHETIC DATA: simulated returns with a known Sharpe-ratio difference. Tests the bootstrap, says nothing about any market.
+# Settings 9407134da548.
+process,true_difference,series,coverage_of_95pct_interval,simulation_standard_error,true_value_below_interval,true_value_above_interval,mean_estimate,mean_interval_width,share_excluding_zero
+independent normal,0,1000,0.93,0.00806846,0.035,0.035,0.00321537,0.71877,0.07
+independent normal,0.2,1000,0.933,0.00790639,0.039,0.028,0.208709,0.719106,0.216
+volatility clustering,0,1000,0.948,0.00702111,0.019,0.033,-0.0106574,0.717746,0.052
+volatility clustering,0.2,1000,0.938,0.00762601,0.039,0.023,0.221012,0.724174,0.235
