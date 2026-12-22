@@ -7,8 +7,8 @@
 Requires the data cache: run `python -m regime_eval.data download` once,
 then this script builds the panel itself.
 
-Real-data outputs go to results/real/. Nothing here writes synthetic output;
-simulated series are used only inside the tests.
+Real-data outputs go to results/real/. The simulation study, which uses
+synthetic data only, writes to results/synthetic/.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import json
 import pandas as pd
 
 from regime_eval import evaluate as ev
-from regime_eval import survival
+from regime_eval import checks, ladder, simulation, survival
 from regime_eval.config import ROOT, SETTINGS_PATH, load_settings
 from regime_eval.data import build
 from regime_eval.runlog import append_log
@@ -95,7 +95,16 @@ def main() -> None:
         g.insert(0, "model", name)
         rows.append(g.drop(columns=[c for c in g.columns if c.startswith("p_state_") or c == "equity_target"]))
     pd.concat(rows).to_csv(OUT / "oos_refit_log.csv", lineterminator="\n")
-    print("Done. Tables are in results/real/.")
+
+    print("5. Protocol ladder (post hoc; settings in regime_eval/ladder_settings.toml)")
+    ladder.main(panel, signals[ev.HMM_NAME], args.refit)
+
+    print("6. Simulation study on synthetic data (settings in regime_eval/simulation_settings.toml)")
+    simulation.main(args.refit)
+
+    print("7. Robustness checks (post hoc; settings in regime_eval/checks_settings.toml)")
+    checks.main(panel, signals, args.refit)
+    print("Done. Real-data tables are in results/real/, synthetic ones in results/synthetic/.")
 
 
 if __name__ == "__main__":
