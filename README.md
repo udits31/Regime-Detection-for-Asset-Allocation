@@ -210,6 +210,16 @@ and the robustness checks. `python reproduce.py --refit` refits every model from
 scratch, which takes over an hour. `pytest tests` without the marker also runs the
 slow tests, including the two look-ahead tests on the real pipeline.
 
+To see the results on one page, run this after `reproduce.py` and open
+`results/dashboard.html` in a browser:
+
+```
+python -m regime_eval.dashboard
+```
+
+It only displays the saved results. The page contains daily returns, so it is not
+in this repository.
+
 **Market data is not in this repository.** `download` fetches it from Yahoo
 Finance and FRED. Yahoo revises adjusted prices, so a later download may not
 match the one used here. `data/processed/panel_meta.json` holds SHA-256
